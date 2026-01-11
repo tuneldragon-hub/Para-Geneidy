@@ -1,0 +1,112 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0; /* Un fondo suave */
+    overflow: hidden; /* Evita barras de desplazamiento */
+    font-family: sans-serif;
+}
+
+.contenedor-corazon {
+    position: relative;
+    width: 200px; /* Tamaño del contenedor */
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.corazon {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    transform: rotate(-45deg); /* Para darle la forma de corazón */
+    cursor: pointer;
+    transition: transform 0.5s ease-in-out;
+}
+
+.corazon .parte {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #ff69b4; /* Rosa */
+    border-radius: 50%;
+}
+
+.corazon .parte.izquierda {
+    left: -50px;
+}
+
+.corazon .parte.derecha {
+    top: -50px;
+}
+
+.corazon .centro {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #ff69b4; /* Rosa */
+}
+
+.texto-abrir {
+    position: absolute;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    z-index: 10;
+    transform: rotate(45deg); /* Para que el texto esté recto */
+}
+
+/* Estado de abierto */
+.corazon.abierto .parte.izquierda {
+    transform: translateX(-100px); /* Se mueve a la izquierda */
+}
+
+.corazon.abierto .parte.derecha {
+    transform: translateY(-100px); /* Se mueve hacia arriba */
+}
+
+.corazon.abierto .centro {
+    transform: scale(0); /* Desaparece */
+}
+
+.corazon.abierto .texto-abrir {
+    opacity: 0; /* Desaparece el texto "ABRIR" */
+}
+
+.mensaje-oculto {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.7s ease-out;
+    pointer-events: none; /* No se puede interactuar si está oculto */
+}
+
+.mensaje-oculto.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto; /* Se puede interactuar si está visible */
+}
+
+.mensaje-oculto h1 {
+    color: #ff69b4;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.mensaje-oculto p {
+    color: #333;
+    font-size: 1.5em;
+    font-weight: bold;
+}
